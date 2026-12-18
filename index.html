@@ -8,114 +8,144 @@
 </head>
 <body>
   <main class="app-shell">
-    <!-- 3 MENU UTAMA -->
+    <!-- HEADER RINGKAS -->
+    <header class="app-header">
+      <div>
+        <h1>Laporan Produksi Kaos</h1>
+        <p>Pemantauan tahapan proses 1–4 & akumulasi selesai harian/mingguan</p>
+      </div>
+      <span id="tanggal-aktif" class="date-pill"></span>
+    </header>
+
+    <!-- 3 MENU UTAMA TERPISAH -->
     <nav class="main-menu" aria-label="Menu Utama">
-      <button class="menu-card active" data-view="operator">
-        <span class="menu-title">Laporan Operator</span>
-        <span class="menu-sub">Input hasil kerja per proses</span>
+      <button type="button" class="menu-card active" data-view="operator">
+        <span class="menu-title">1. Laporan Operator</span>
+        <span class="menu-sub">Form vertikal & riwayat input</span>
       </button>
-      <button class="menu-card" data-view="harian">
-        <span class="menu-title">Rekap Laporan Harian</span>
-        <span class="menu-sub">Ceklis proses & akumulasi selesai</span>
+      <button type="button" class="menu-card" data-view="harian">
+        <span class="menu-title">2. Rekap Laporan Harian</span>
+        <span class="menu-sub">Ceklis proses & akumulasi tuntas</span>
       </button>
-      <button class="menu-card" data-view="mingguan">
-        <span class="menu-title">Rekap Laporan Mingguan</span>
-        <span class="menu-sub">Ringkasan capaian 7 hari</span>
+      <button type="button" class="menu-card" data-view="mingguan">
+        <span class="menu-title">3. Rekap Laporan Mingguan</span>
+        <span class="menu-sub">Ringkasan 7 hari terakhir</span>
       </button>
     </nav>
 
-    <!-- HALAMAN 1: LAPORAN OPERATOR -->
+    <!-- MENU 1: LAPORAN OPERATOR (FORM VERTIKAL + RIWAYAT) -->
     <section id="view-operator" class="view-panel active">
-      <div class="panel-header">
-        <h1>Laporan Operator</h1>
-        <p>Isi nama operator di bagian atas, lalu pilih data pada tabel input.</p>
-      </div>
+      <div class="operator-layout">
+        <div class="card form-card">
+          <div class="card-head">
+            <h2>Form Setoran Operator</h2>
+            <p>Isi berurutan ke bawah agar nyaman di layar HP.</p>
+          </div>
 
-      <div class="operator-bar">
-        <label for="input-nama-operator">Nama Operator</label>
-        <input
-          type="text"
-          id="input-nama-operator"
-          placeholder="Ketik nama operator..."
-          autocomplete="name"
-        />
-      </div>
+          <div class="quick-names" id="quick-names-wrap">
+            <span class="quick-label">Pilih cepat nama:</span>
+            <div id="quick-names-list" class="chip-row"></div>
+          </div>
 
-      <div class="table-box">
-        <table class="input-table">
-          <thead>
-            <tr>
-              <th>Artikel</th>
-              <th>Jenis</th>
-              <th>Ukuran</th>
-              <th>Tugas</th>
-              <th>Jumlah</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><select id="select-artikel" aria-label="Pilih Artikel"></select></td>
-              <td><select id="select-jenis" aria-label="Pilih Jenis"></select></td>
-              <td><select id="select-ukuran" aria-label="Pilih Ukuran"></select></td>
-              <td><select id="select-tugas" aria-label="Pilih Tugas"></select></td>
-              <td>
-                <input
-                  type="number"
-                  id="input-jumlah"
-                  min="1"
-                  placeholder="Ketik jumlah"
-                  aria-label="Ketik Jumlah"
-                />
-              </td>
-              <td>
-                <button type="button" id="btn-kirim-laporan" class="btn-submit">Simpan</button>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+          <form id="form-operator" class="vertical-form">
+            <div class="field-group">
+              <label for="input-nama-operator">Nama Operator</label>
+              <input
+                type="text"
+                id="input-nama-operator"
+                placeholder="Contoh: Budi Santoso"
+                autocomplete="name"
+                required
+              />
+            </div>
 
-      <div id="status-pesan" class="status-msg" role="status"></div>
+            <div class="field-group">
+              <label for="select-artikel">Artikel</label>
+              <select id="select-artikel" required></select>
+            </div>
 
-      <div class="card-block">
-        <div class="row-between">
-          <h2>Riwayat Input Terbaru</h2>
-          <button type="button" id="btn-reset-data" class="btn-danger">Reset Data Uji</button>
+            <div class="field-group">
+              <label for="select-jenis">Jenis</label>
+              <select id="select-jenis" required></select>
+            </div>
+
+            <div class="field-group">
+              <label for="select-ukuran">Ukuran</label>
+              <select id="select-ukuran" required></select>
+            </div>
+
+            <div class="field-group">
+              <label for="select-tugas">Tugas / Tahap Proses</label>
+              <select id="select-tugas" required></select>
+            </div>
+
+            <div class="field-group">
+              <label for="input-jumlah">Jumlah (pcs)</label>
+              <input
+                type="number"
+                id="input-jumlah"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                placeholder="Ketik jumlah pcs secara manual"
+                required
+              />
+            </div>
+
+            <button type="submit" class="btn-primary">Simpan Laporan</button>
+          </form>
+
+          <div id="status-pesan" class="status-banner hidden" role="status"></div>
         </div>
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>Waktu</th>
-                <th>Operator</th>
-                <th>Artikel</th>
-                <th>Jenis</th>
-                <th>Ukuran</th>
-                <th>Tugas</th>
-                <th>Jumlah</th>
-              </tr>
-            </thead>
-            <tbody id="log-terbaru-body"></tbody>
-          </table>
+
+        <div class="card history-card">
+          <div class="card-head row-between">
+            <div>
+              <h2>Riwayat Pengisian Terakhir</h2>
+              <p>Tersimpan otomatis dan tetap ada saat halaman di-refresh.</p>
+            </div>
+            <button type="button" id="btn-reset-data" class="btn-danger">Reset Contoh</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Operator</th>
+                  <th>Artikel</th>
+                  <th>Jenis</th>
+                  <th>Ukuran</th>
+                  <th>Tugas</th>
+                  <th class="num-col">Jumlah</th>
+                </tr>
+              </thead>
+              <tbody id="log-terbaru-body"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- HALAMAN 2: REKAP LAPORAN HARIAN -->
+    <!-- MENU 2: REKAP LAPORAN HARIAN (TERPISAH) -->
     <section id="view-harian" class="view-panel">
-      <div class="panel-header row-between">
+      <div class="panel-top row-between">
         <div>
-          <h1>Rekap Laporan Harian</h1>
-          <p>Gabungan input seluruh operator hari ini beserta status ceklis proses.</p>
+          <h2>Rekap Laporan Harian</h2>
+          <p>Gabungan seluruh operator hari ini, status ceklis per proses, dan akumulasi yang tuntas 1–4.</p>
         </div>
         <button type="button" id="btn-refresh-harian" class="btn-secondary">Muat Ulang</button>
       </div>
 
-      <div class="card-block">
-        <h2>Status Tahapan Produksi (Gabungan Operator)</h2>
-        <p class="hint">Tanda ceklis menunjukkan proses sudah dikerjakan untuk artikel, jenis, dan ukuran terkait.</p>
-        <div class="table-box">
+      <div class="kpi-grid" id="harian-kpi-grid"></div>
+
+      <!-- TABEL ATAS: GABUNGAN & CEKLIS SETIAP PROSES -->
+      <div class="card">
+        <div class="card-head">
+          <h3>Tabel 1 — Status Tahapan Produksi (Gabungan Operator)</h3>
+          <p>Menampilkan kombinasi Artikel, Jenis, dan Ukuran beserta ceklis proses 1–4 dan progresnya.</p>
+        </div>
+        <div class="table-wrap">
           <table>
             <thead id="harian-gabungan-head"></thead>
             <tbody id="harian-gabungan-body"></tbody>
@@ -123,18 +153,21 @@
         </div>
       </div>
 
-      <div class="card-block">
-        <h2>Rekap Harian Terakumulasi (Semua Proses Selesai)</h2>
-        <p class="hint">Hanya item yang seluruh proses (1–4) sudah terceklis yang masuk dan diakumulasikan di sini.</p>
-        <div class="table-box">
+      <!-- TABEL BAWAH: AKUMULASI HANYA JIKA SELURUH PROSES BERES -->
+      <div class="card">
+        <div class="card-head">
+          <h3>Tabel 2 — Rekap Harian Terakumulasi (Proses 1–4 Lengkap)</h3>
+          <p>Hanya item dengan seluruh proses (1–4) terceklis yang masuk dan diakumulasikan di tabel ini.</p>
+        </div>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Nama Artikel</th>
+                <th>Artikel</th>
                 <th>Jenis</th>
                 <th>Ukuran</th>
-                <th>Progres</th>
-                <th>Jumlah Terakumulasi</th>
+                <th>Tahapan</th>
+                <th class="num-col">Jumlah Selesai</th>
               </tr>
             </thead>
             <tbody id="harian-akumulasi-body"></tbody>
@@ -143,25 +176,32 @@
       </div>
     </section>
 
-    <!-- HALAMAN 3: REKAP LAPORAN MINGGUAN -->
+    <!-- MENU 3: REKAP LAPORAN MINGGUAN (TERPISAH) -->
     <section id="view-mingguan" class="view-panel">
-      <div class="panel-header row-between">
+      <div class="panel-top row-between">
         <div>
-          <h1>Rekap Laporan Mingguan</h1>
-          <p>Akumulasi item yang menyelesaikan seluruh proses dalam 7 hari terakhir.</p>
+          <h2>Rekap Laporan Mingguan</h2>
+          <p>Akumulasi produk yang sudah menuntaskan seluruh tahapan proses dalam 7 hari terakhir.</p>
         </div>
         <button type="button" id="btn-refresh-mingguan" class="btn-secondary">Muat Ulang</button>
       </div>
 
-      <div class="card-block">
-        <div class="table-box">
+      <div class="kpi-grid" id="mingguan-kpi-grid"></div>
+
+      <div class="card">
+        <div class="card-head">
+          <h3>Akumulasi Selesai per Artikel & Varian (7 Hari)</h3>
+          <p>Persentase dihitung terhadap total pcs selesai minggu ini.</p>
+        </div>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
-                <th>Nama Artikel</th>
+                <th>Artikel</th>
                 <th>Jenis</th>
                 <th>Ukuran</th>
-                <th>Total Terakumulasi (Mingguan)</th>
+                <th>Kontribusi</th>
+                <th class="num-col">Total Pcs Selesai</th>
               </tr>
             </thead>
             <tbody id="mingguan-body"></tbody>
